@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SmogWindow: when the air is actually usable</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <div class="sky"></div>
+  <header class="top">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      <div>
+        <p class="eyebrow">ForgeHacks 2026 · AI for Social Good</p>
+        <h1>SmogWindow</h1>
+      </div>
+    </div>
+    <p class="lede">Hourly PM2.5 for the next 24 hours, with calibrated uncertainty, so you can pick a cleaner window to go outside or air the room.</p>
+  </header>
+
+  <main>
+    <section class="controls card">
+      <div>
+        <label for="city">City</label>
+        <select id="city"></select>
+        <p class="hint" id="city-blurb"></p>
+      </div>
+      <div>
+        <p class="label">Who is going outside?</p>
+        <div class="chips" id="profiles"></div>
+        <p class="hint" id="profile-hint"></p>
+      </div>
+    </section>
+
+    <section class="hero-grid">
+      <article class="card now">
+        <p class="kicker">Latest observed hour</p>
+        <div class="now-row">
+          <div>
+            <p class="pm" id="current-pm">--</p>
+            <p class="unit">µg/m³ PM2.5</p>
+          </div>
+          <span class="band" id="current-band">Loading</span>
+        </div>
+        <dl class="wx" id="weather"></dl>
+        <p class="source" id="source"></p>
+      </article>
+
+      <article class="card windows">
+        <p class="kicker">Cleanest usable windows</p>
+        <div id="outdoor-windows" class="window-list"></div>
+        <p class="kicker sub">Ventilation</p>
+        <div id="vent-windows" class="window-list"></div>
+      </article>
+    </section>
+
+    <section class="card chart-card">
+      <div class="chart-head">
+        <div>
+          <p class="kicker">Next 24 hours</p>
+          <h2>Median forecast and 90% interval</h2>
+        </div>
+        <div class="legend">
+          <span><i class="swatch band-swatch"></i> Calibrated interval</span>
+          <span><i class="swatch line-swatch"></i> Median</span>
+          <span><i class="swatch thresh-swatch"></i> Profile line</span>
+        </div>
+      </div>
+      <canvas id="chart" width="1100" height="380"></canvas>
+      <div class="hour-strip" id="hour-strip"></div>
+    </section>
+
+    <section class="split">
+      <article class="card">
+        <p class="kicker">Why this outlook</p>
+        <p id="explanation" class="explain">Loading forecast...</p>
+        <p class="disclaimer" id="disclaimer"></p>
+      </article>
+      <article class="card">
+        <p class="kicker">Held-out evaluation</p>
+        <div class="metrics" id="metrics"></div>
+        <p class="hint">Numbers come from a time-ordered test split after training. Persistence means repeating the latest observed PM2.5. Intervals are conformalized to a 90% target.</p>
+      </article>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data: Open-Meteo Air Quality API and Open-Meteo weather forecasts, including CAMS-derived pollution fields. Not a medical device.</p>
+  </footer>
+  <script src="/static/app.js"></script>
+</body>
+</html>
