@@ -240,7 +240,6 @@ def explain_forecast(city_id: str, profile_id: str, hours: list[dict], weather_n
         bits.append(
             "No hour in the next day keeps the median under your line. Prefer the least-bad hours and keep exposure short."
         )
-    bits.append("This is a planning aid, not medical advice.")
     return " ".join(bits)
 
 

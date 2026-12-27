@@ -7,6 +7,7 @@ from smog_ml import (
     classify_hour,
     conformal_quantile,
     coverage_and_width,
+    explain_forecast,
     find_windows,
     mae,
 )
@@ -81,3 +82,16 @@ def test_classify_and_windows():
     assert windows
     assert windows[0]["hours"] >= 2
     assert windows[0]["mean_pm25"] <= 12
+
+
+def test_explanation_does_not_repeat_medical_disclaimer():
+    hours = [
+        {
+            "label": "12:00",
+            "pm25": 20.0,
+            "status": "avoid",
+            "wind": 4.0,
+        }
+    ]
+    text = explain_forecast("almaty", "asthma", hours, {"boundary_layer_height": 80, "wind_speed_10m": 4})
+    assert "medical advice" not in text.lower()

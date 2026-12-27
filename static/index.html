@@ -33,7 +33,9 @@
       </div>
     </section>
 
-    <section class="hero-grid">
+    <p class="loading-banner" id="loading-banner" hidden>Loading forecast...</p>
+
+    <section class="hero-grid" id="forecast-panel">
       <article class="card now">
         <p class="kicker">Latest observed hour</p>
         <div class="now-row">
@@ -44,7 +46,7 @@
           <span class="band" id="current-band">Loading</span>
         </div>
         <dl class="wx" id="weather"></dl>
-        <p class="source" id="source"></p>
+        <p class="footnote" id="source"></p>
       </article>
 
       <article class="card windows">
