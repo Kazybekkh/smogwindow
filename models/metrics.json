@@ -1,0 +1,240 @@
+{
+  "trained_at_utc": "2026-12-27T15:39:12Z",
+  "data_start": "2026-09-20",
+  "data_end": "2026-12-26",
+  "n_history_hours": 11760,
+  "n_train": 195360,
+  "n_cal": 41880,
+  "n_test": 40620,
+  "split": "time ordered: first 70 percent train, next 15 percent calibration, last 15 percent test",
+  "target": "hourly PM2.5 at origin plus horizon, horizons 1 to 24",
+  "interval_nominal": 0.9,
+  "conformal_qhat": 16.221,
+  "model_mae": 22.415,
+  "persistence_mae": 31.537,
+  "mae_skill_vs_persistence": 0.2893,
+  "coverage_conformal": 0.8778,
+  "mean_interval_width": 79.015,
+  "coverage_raw_quantile": 0.6403,
+  "mean_raw_interval_width": 49.172,
+  "by_horizon": [
+    {
+      "horizon": 1,
+      "mae": 16.41,
+      "persistence_mae": 7.939,
+      "coverage": 0.9371,
+      "mean_width": 74.652
+    },
+    {
+      "horizon": 2,
+      "mae": 17.384,
+      "persistence_mae": 14.846,
+      "coverage": 0.9244,
+      "mean_width": 74.391
+    },
+    {
+      "horizon": 3,
+      "mae": 18.584,
+      "persistence_mae": 20.657,
+      "coverage": 0.9161,
+      "mean_width": 75.462
+    },
+    {
+      "horizon": 4,
+      "mae": 19.62,
+      "persistence_mae": 25.255,
+      "coverage": 0.9089,
+      "mean_width": 76.004
+    },
+    {
+      "horizon": 5,
+      "mae": 20.534,
+      "persistence_mae": 28.825,
+      "coverage": 0.9006,
+      "mean_width": 76.821
+    },
+    {
+      "horizon": 6,
+      "mae": 21.138,
+      "persistence_mae": 31.366,
+      "coverage": 0.8939,
+      "mean_width": 77.561
+    },
+    {
+      "horizon": 7,
+      "mae": 21.697,
+      "persistence_mae": 33.015,
+      "coverage": 0.8942,
+      "mean_width": 77.956
+    },
+    {
+      "horizon": 8,
+      "mae": 21.79,
+      "persistence_mae": 33.761,
+      "coverage": 0.8898,
+      "mean_width": 78.49
+    },
+    {
+      "horizon": 9,
+      "mae": 21.772,
+      "persistence_mae": 33.997,
+      "coverage": 0.8895,
+      "mean_width": 78.743
+    },
+    {
+      "horizon": 10,
+      "mae": 21.897,
+      "persistence_mae": 34.044,
+      "coverage": 0.8886,
+      "mean_width": 78.92
+    },
+    {
+      "horizon": 11,
+      "mae": 22.023,
+      "persistence_mae": 34.197,
+      "coverage": 0.8776,
+      "mean_width": 79.095
+    },
+    {
+      "horizon": 12,
+      "mae": 22.362,
+      "persistence_mae": 34.689,
+      "coverage": 0.8773,
+      "mean_width": 79.358
+    },
+    {
+      "horizon": 13,
+      "mae": 22.781,
+      "persistence_mae": 35.598,
+      "coverage": 0.8698,
+      "mean_width": 79.583
+    },
+    {
+      "horizon": 14,
+      "mae": 23.293,
+      "persistence_mae": 36.635,
+      "coverage": 0.8582,
+      "mean_width": 79.581
+    },
+    {
+      "horizon": 15,
+      "mae": 23.8,
+      "persistence_mae": 37.696,
+      "coverage": 0.8542,
+      "mean_width": 79.923
+    },
+    {
+      "horizon": 16,
+      "mae": 24.3,
+      "persistence_mae": 38.669,
+      "coverage": 0.8525,
+      "mean_width": 80.125
+    },
+    {
+      "horizon": 17,
+      "mae": 24.661,
+      "persistence_mae": 39.183,
+      "coverage": 0.8563,
+      "mean_width": 80.9
+    },
+    {
+      "horizon": 18,
+      "mae": 24.918,
+      "persistence_mae": 38.988,
+      "coverage": 0.8535,
+      "mean_width": 80.942
+    },
+    {
+      "horizon": 19,
+      "mae": 25.154,
+      "persistence_mae": 38.102,
+      "coverage": 0.8482,
+      "mean_width": 81.274
+    },
+    {
+      "horizon": 20,
+      "mae": 25.168,
+      "persistence_mae": 36.455,
+      "coverage": 0.8477,
+      "mean_width": 81.324
+    },
+    {
+      "horizon": 21,
+      "mae": 25.073,
+      "persistence_mae": 34.254,
+      "coverage": 0.8539,
+      "mean_width": 81.411
+    },
+    {
+      "horizon": 22,
+      "mae": 24.925,
+      "persistence_mae": 31.8,
+      "coverage": 0.8541,
+      "mean_width": 81.549
+    },
+    {
+      "horizon": 23,
+      "mae": 24.876,
+      "persistence_mae": 29.82,
+      "coverage": 0.8561,
+      "mean_width": 81.661
+    },
+    {
+      "horizon": 24,
+      "mae": 24.944,
+      "persistence_mae": 29.384,
+      "coverage": 0.8538,
+      "mean_width": 81.678
+    }
+  ],
+  "by_city": [
+    {
+      "city": "almaty",
+      "name": "Almaty",
+      "mae": 12.116,
+      "persistence_mae": 13.679,
+      "coverage": 0.9941,
+      "mean_width": 71.96,
+      "n": 8124
+    },
+    {
+      "city": "delhi",
+      "name": "Delhi",
+      "mae": 43.05,
+      "persistence_mae": 52.47,
+      "coverage": 0.7228,
+      "mean_width": 94.884,
+      "n": 8124
+    },
+    {
+      "city": "lahore",
+      "name": "Lahore",
+      "mae": 35.953,
+      "persistence_mae": 52.566,
+      "coverage": 0.7406,
+      "mean_width": 98.196,
+      "n": 8124
+    },
+    {
+      "city": "ulaanbaatar",
+      "name": "Ulaanbaatar",
+      "mae": 19.484,
+      "persistence_mae": 36.786,
+      "coverage": 0.9317,
+      "mean_width": 106.616,
+      "n": 8124
+    },
+    {
+      "city": "london",
+      "name": "London",
+      "mae": 1.47,
+      "persistence_mae": 2.184,
+      "coverage": 1.0,
+      "mean_width": 23.418,
+      "n": 8124
+    }
+  ],
+  "units": "ug/m3",
+  "baseline": "persistence: forecast equals PM2.5 at the origin hour",
+  "conformal": "global conformalized quantile regression, 90 percent target"
+}
