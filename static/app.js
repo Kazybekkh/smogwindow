@@ -137,13 +137,13 @@ function renderForecast() {
     <div><dt>Inversion (180 m)</dt><dd>${wx.inversion_180 ?? "--"} °C</dd></div>
   `;
   const sourceMap = {
-    live: "Live Open-Meteo observations and weather forecast.",
-    fallback: "Weather forecast API was unavailable. Using Open-Meteo air quality plus recent weather, with the last weather carried forward.",
-    "live-cache": "Live fetch failed. Using cached Open-Meteo snapshot from the build.",
-    "history-cache": "Using bundled historical cache.",
+    live: "",
+    fallback: "Weather note: live forecast API unavailable, so recent Open-Meteo weather was carried forward.",
+    "live-cache": "Weather note: using a cached Open-Meteo snapshot from the build.",
+    "history-cache": "Weather note: using bundled historical cache.",
   };
-  document.getElementById("source").textContent =
-    `${sourceMap[f.source] || f.source} Origin hour ${f.origin_time.replace("T", " ")}.`;
+  const note = sourceMap[f.source] || "";
+  document.getElementById("source").textContent = note;
   renderWindows(
     document.getElementById("outdoor-windows"),
     f.outdoor_windows,
@@ -169,18 +169,49 @@ function renderForecast() {
   drawChart(f);
 }
 
+function showLoading() {
+  const city = state.meta?.cities.find((c) => c.id === state.city);
+  const label = city ? city.name : "this city";
+  document.body.classList.add("is-loading");
+  document.body.dataset.ready = "0";
+  const banner = document.getElementById("loading-banner");
+  banner.hidden = false;
+  banner.textContent = `Loading forecast for ${label}...`;
+  document.getElementById("current-pm").textContent = "--";
+  const band = document.getElementById("current-band");
+  band.textContent = "Loading";
+  band.className = "band";
+  document.getElementById("weather").innerHTML = "";
+  document.getElementById("source").textContent = "";
+  document.getElementById("outdoor-windows").innerHTML = `<p class="empty">Loading windows...</p>`;
+  document.getElementById("vent-windows").innerHTML = "";
+  document.getElementById("explanation").textContent = `Loading forecast for ${label}...`;
+  document.getElementById("hour-strip").innerHTML = "";
+  const canvas = document.getElementById("chart");
+  const ctx = canvas.getContext("2d");
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+}
+
+function hideLoading() {
+  document.body.classList.remove("is-loading");
+  document.body.dataset.ready = "1";
+  document.getElementById("loading-banner").hidden = true;
+}
+
 async function loadForecast() {
   const requestId = ++state.requestId;
-  document.getElementById("explanation").textContent = "Updating forecast...";
+  showLoading();
   const res = await fetch(`/api/forecast?city=${state.city}&profile=${state.profile}`);
   const data = await res.json();
   if (requestId !== state.requestId) return;
   if (!res.ok) {
+    hideLoading();
     document.getElementById("explanation").textContent = data.error || "Forecast failed.";
     return;
   }
   state.forecast = data;
   renderForecast();
+  hideLoading();
 }
 
 async function boot() {

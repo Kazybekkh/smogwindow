@@ -101,11 +101,33 @@ select {
   color: white;
   border-color: #1d4e6b;
 }
-.hint, .source, .disclaimer, footer p {
+.hint, .disclaimer, footer p {
   color: var(--muted);
   font-family: "Avenir Next", "Segoe UI", sans-serif;
   font-size: 13px;
   line-height: 1.4;
+}
+.footnote {
+  margin: 8px 0 0;
+  color: #8a918c;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 11px;
+  line-height: 1.35;
+}
+.loading-banner {
+  margin: 0 0 12px;
+  padding: 10px 14px;
+  border-radius: 12px;
+  background: rgba(244, 239, 230, 0.92);
+  color: #1d4e6b;
+  font-family: "Avenir Next", "Segoe UI", sans-serif;
+  font-size: 14px;
+}
+body.is-loading #forecast-panel,
+body.is-loading .chart-card,
+body.is-loading .split {
+  opacity: 0.38;
+  pointer-events: none;
 }
 
 .hero-grid, .split {
